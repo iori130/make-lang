@@ -2,80 +2,491 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>MAKE プログラミング言語 公式サイト</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://w3.org">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAKE プログラミング言語 公式サイト (v1.0.0)</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2b5b84">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e2933'/%3E%3Ctext x='50' y='72' font-size='65' text-anchor='middle'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <style>
-    body { margin: 0; font-family: "Segoe UI", Meiryo, sans-serif; background-color: #f4f6f8; color: #333; }
-    header { background-color: #1e2933; color: white; padding: 15px 10%; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 28px; font-weight: bold; color: #ffd43b; }
-    nav a { color: #ddd; text-decoration: none; margin-left: 20px; font-weight: bold; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Meiryo, sans-serif; background-color: #f4f6f9; color: #222; }
+    header { background-color: #1e2933; color: white; padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 24px; font-weight: bold; color: #ffd43b; }
+    nav a { color: #ddd; text-decoration: none; margin-left: 16px; font-size: 14px; cursor: pointer; }
     nav a:hover { color: white; }
-    .hero { background-color: #2b5b84; color: white; padding: 50px 10%; display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-    .code-box { background-color: #1c262f; padding: 20px; border-radius: 6px; font-family: Consolas, monospace; flex: 1; min-width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); line-height: 1.6; }
+
+    .hero { background-color: #2b5b84; color: white; padding: 45px 6%; display: flex; gap: 30px; flex-wrap: wrap; align-items: center; }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 { color: #ffd43b; margin-top: 0; font-size: 30px; }
+    .code-box { flex: 1; min-width: 280px; background-color: #1c262f; padding: 20px; border-radius: 8px; font-family: Consolas, monospace; font-size: 14px; line-height: 1.6; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
     .prompt { color: #ffd43b; }
     .keyword { color: #ff7b72; }
     .string { color: #a5d6ff; }
     .comment { color: #8b949e; }
-    .hero-text { flex: 1; min-width: 340px; }
-    .hero-text h1 { color: #ffd43b; margin-top: 0; }
+
     .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .download-btn { display: inline-block; background-color: #ffd43b; color: #1e2933; font-weight: bold; font-size: 16px; padding: 14px 20px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
+    .download-btn { display: inline-block; background-color: #ffd43b; color: #1e2933; font-weight: bold; padding: 11px 18px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 14px; }
     .download-btn:hover { background-color: #ffe066; }
-    .download-btn-sub { display: inline-block; background-color: #1e2933; color: #ffd43b; border: 2px solid #ffd43b; font-weight: bold; font-size: 13px; padding: 12px 12px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
-    .download-btn-sub:hover { background-color: #2c3e50; }
-    .version-info { font-size: 13px; color: #cbd5e1; margin-top: 10px; }
-    .features { padding: 40px 10%; display: flex; gap: 25px; flex-wrap: wrap; }
-    .card { background: white; padding: 25px; border-radius: 8px; flex: 1; min-width: 260px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid #2b5b84; }
+    .try-btn { display: inline-block; background-color: #2ea043; color: white; font-weight: bold; padding: 11px 18px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; }
+    .try-btn:hover { background-color: #3fb950; }
+    .mobile-btn { display: inline-block; background-color: #0969da; color: white; font-weight: bold; padding: 11px 18px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; }
+    .mobile-btn:hover { background-color: #218bff; }
+    .download-btn-sub { display: inline-block; background-color: #1c262f; color: #cbd5e1; padding: 7px 12px; border-radius: 5px; text-decoration: none; font-size: 12px; }
+    .download-btn-sub:hover { background-color: #2c3e50; color: white; }
+    .version-info { font-size: 12px; color: #cbd5e1; margin-top: 12px; }
+
+    .mobile-guide { display: none; background-color: #fff8c5; color: #24292f; padding: 14px; border-radius: 6px; margin-top: 14px; font-size: 13px; line-height: 1.6; border-left: 4px solid #d4a72c; }
+    .mobile-guide.active { display: block; }
+
+    .playground { display: none; background-color: #161b22; color: #d4d4d4; padding: 20px 6%; border-bottom: 2px solid #30363d; }
+    .playground.active { display: block; }
+    .pg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .pg-title { font-size: 18px; font-weight: bold; color: #ffd43b; }
+    .pg-run { background: #2ea043; color: white; border: none; padding: 8px 16px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .pg-run:hover { background: #3fb950; }
+    .pg-close { background: #30363d; color: #ddd; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 13px; }
+    .pg-body { display: flex; gap: 15px; flex-wrap: wrap; }
+    .pg-pane { flex: 1; min-width: 280px; display: flex; flex-direction: column; }
+    .pg-label { font-size: 12px; color: #8b949e; margin-bottom: 6px; }
+    .pg-editor { height: 240px; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 12px; font-family: Consolas, monospace; font-size: 14px; line-height: 1.5; resize: vertical; outline: none; }
+    .pg-output { height: 240px; background: #010409; color: #a5d6ff; border: 1px solid #30363d; border-radius: 6px; padding: 12px; font-family: Consolas, monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-y: auto; }
+    .pg-canvas-wrap { display: none; margin-top: 15px; text-align: center; background: #0d1117; padding: 15px; border-radius: 8px; border: 1px solid #30363d; }
+    .pg-canvas-wrap.active { display: block; }
+    #pgCanvas { background: #ffffff; border-radius: 6px; max-width: 100%; }
+
+    .features { padding: 35px 6%; display: flex; gap: 20px; flex-wrap: wrap; }
+    .card { flex: 1; min-width: 260px; background: white; padding: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     .card h3 { margin-top: 0; color: #2b5b84; }
-    .cmd { background: #1e2933; color: #a5d6ff; padding: 10px 14px; border-radius: 4px; font-family: Consolas, monospace; display: block; margin-top: 10px; }
+    .cmd { display: block; background: #1e2933; color: #a5d6ff; padding: 10px 12px; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.5; }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="logo">🛠️ MAKE</div>
+    <div class="logo">🛠️ MAKE 1.0.0</div>
     <nav>
+      <a onclick="togglePlayground(true)">▶ エディタを開く</a>
       <a href="#download">ダウンロード</a>
       <a href="#start">クイックスタート</a>
     </nav>
   </header>
-  <section class="hero" id="download">
-    <div class="code-box">
-      <div class="comment"># battle.mk - MAKE v0.5.0 のサンプルコード</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">func</span> attack() { print(<span class="string">"こうげき！"</span>) }</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">while</span> hp &gt; 0 {</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;attack()</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;wait(1)</div>
-      <div>}</div>
-    </div>
-    <div class="hero-text">
-      <h1>アイデアを形にする言語、MAKE</h1>
-      <p>最新版 MAKE 0.5.0 では、関数定義（func）・条件ループ（while）・待機（wait）に対応し、本格的なゲーム制作が可能になりました。</p>
-      <div class="btn-group">
-        <a href="./make-setup-0.5.0.exe" download class="download-btn">⬇ 最新版 v0.5.0</a>
-        <a href="./make-setup-0.4.0.exe" download class="download-btn-sub">⬇ v0.4.0</a>
-        <a href="./make-setup-0.3.0.exe" download class="download-btn-sub">⬇ v0.3.0</a>
-        <a href="./make-setup-0.2.0.exe" download class="download-btn-sub">⬇ v0.2.0</a>
-        <a href="./make-setup-0.1.0.exe" download class="download-btn-sub">⬇ v0.1.0</a>
+
+  <section class="playground" id="playground">
+    <div class="pg-header">
+      <div class="pg-title">🛠️ MAKE IDLE Web / Mobile (v1.0.0)</div>
+      <div>
+        <button class="pg-run" onclick="runMakeWeb()">▶ 実行する</button>
+        <button class="pg-close" onclick="togglePlayground(false)">✕ 閉じる</button>
       </div>
-      <div class="version-info">対応OS: Windows 10 / 11 (64-bit) | 専用エディタ「MAKE IDLE」付属</div>
+    </div>
+    <div class="pg-body">
+      <div class="pg-pane">
+        <div class="pg-label">コードを入力（import pen / import timer もブラウザでそのまま動きます！）</div>
+        <textarea id="pgCode" class="pg-editor" spellcheck="false"># MAKE 1.0.0 サンプル（ペンで星を描く）
+import pen
+pen_color("#e63946")
+5 {
+    pen_move(110)
+    pen_turn(144)
+}
+print("✨ 描画完了！")</textarea>
+      </div>
+      <div class="pg-pane">
+        <div class="pg-label">実行結果</div>
+        <div id="pgOut" class="pg-output">>>> 「▶ 実行する」を押すとここに結果が表示されます</div>
+      </div>
+    </div>
+    <div class="pg-canvas-wrap" id="pgCanvasWrap">
+      <div class="pg-label">🎨 MAKE Pen Canvas</div>
+      <canvas id="pgCanvas" width="600" height="450"></canvas>
     </div>
   </section>
+
+  <section class="hero" id="download">
+    <div class="hero-text">
+      <h1>アイデアを形にする言語、MAKE 1.0.0</h1>
+      <p><strong>MAKE 1.0.0</strong> では、関数引数・<code>else</code> 分岐・小数計算・公式パッケージ（<code>timer</code> / <code>pen</code>）に対応！</p>
+      <p>Windows PC でもスマートフォンでもすぐ動かせるプログラミング言語です。</p>
+
+      <div class="btn-group">
+        <a href="./make-setup-1.0.0.exe" download class="download-btn">⬇ Windows版 1.0.0 (.exe)</a>
+        <button onclick="togglePlayground(true)" class="try-btn">▶ ブラウザで今すぐ試す</button>
+        <button onclick="installMobileApp()" class="mobile-btn">📱 スマホアプリ化</button>
+      </div>
+
+      <div id="mobileGuide" class="mobile-guide">
+        <strong>📱 スマホ（iPhone / Android）へのインストール方法：</strong><br>
+        1. ブラウザのメニュー（iPhoneは下の <strong>共有ボタン [↑]</strong> / Androidは右上の <strong>[⋮]</strong>）をタップ<br>
+        2. <strong>「ホーム画面に追加」</strong>（または「アプリをインストール」）を選択
+      </div>
+
+      <div class="btn-group" style="margin-top: 14px;">
+        <a href="./make-setup-0.5.0.exe" download class="download-btn-sub">v0.5.0</a>
+        <a href="./make-setup-0.4.0.exe" download class="download-btn-sub">v0.4.0</a>
+        <a href="./make-setup-0.3.0.exe" download class="download-btn-sub">v0.3.0</a>
+      </div>
+      <div class="version-info">対応OS: Windows 10 / 11 (64-bit) ・ iOS / Android (PWA対応)</div>
+    </div>
+
+    <div class="code-box">
+      <div class="comment"># star.mk - MAKE 1.0.0 のサンプル</div>
+      <div><span class="keyword">import</span> pen</div>
+      <div>pen_color(<span class="string">"#ffd43b"</span>)</div>
+      <div><span class="prompt">5</span> {</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;pen_move(120)</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;pen_turn(144)</div>
+      <div>}</div>
+      <div>print(<span class="string">"完成！"</span>)</div>
+    </div>
+  </section>
+
   <section class="features" id="start">
     <div class="card">
-      <h3>1. インストール確認</h3>
-      <p>インストーラーで「次へ」を押して完了したら、ターミナルを開いてバージョンを確認します。</p>
-      <code class="cmd">&gt; mk -v<br>MAKE version 0.5.0</code>
+      <h3>1. Windows PC で使う</h3>
+      <p>インストーラーで「次へ」を押して完了したら、ターミナルから実行できます。</p>
+      <code class="cmd">&gt; mk -v<br>MAKE version 1.0.0</code>
     </div>
     <div class="card">
       <h3>2. パッケージ導入</h3>
-      <p>公式サーバーからライブラリやツールをいつでも直接ダウンロードして追加できます。</p>
-      <code class="cmd">&gt; mk install banner<br>✅ インストール完了！</code>
+      <p>公式サーバーから <code>timer</code> や <code>pen</code> などの拡張機能をいつでも追加できます。</p>
+      <code class="cmd">&gt; mk install pen<br>✅ 'pen' のインストールが完了しました！</code>
     </div>
     <div class="card">
-      <h3>3. MAKE IDLE で開発</h3>
-      <p>専用アプリを起動するか、拡張子 <code>.mk</code> のファイルをコマンドから実行できます。</p>
-      <code class="cmd">&gt; mk battle.mk<br>🎉 スライムをたおした！</code>
+      <h3>3. スマホアプリとして使う</h3>
+      <p>「ホーム画面に追加」からインストールすると、オフラインでも専用エディタとして動作します。</p>
+      <code class="cmd">🛠️ MAKE IDLE 1.0.0 (PWA対応)</code>
     </div>
   </section>
+
+  <script>
+    const REGISTRY_URL = "https://iori130." + "github.io/make-lang/packages/";
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function installMobileApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        document.getElementById('mobileGuide').classList.toggle('active');
+      }
+    }
+
+    function togglePlayground(open) {
+      const pg = document.getElementById("playground");
+      if (open) {
+        pg.classList.add("active");
+        pg.scrollIntoView({ behavior: "smooth" });
+      } else {
+        pg.classList.remove("active");
+      }
+    }
+    async function runMakeWeb() {
+      const code = document.getElementById("pgCode").value;
+      const outEl = document.getElementById("pgOut");
+      const canvasWrap = document.getElementById("pgCanvasWrap");
+      const canvas = document.getElementById("pgCanvas");
+      const ctx = canvas.getContext("2d");
+
+      outEl.textContent = ">>> 実行中...";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = "round";
+      canvasWrap.classList.remove("active");
+
+      let output = [];
+      let numVars = {};
+      let strVars = {};
+      let funcs = {};
+      const startTime = performance.now();
+
+      function parseLines(text) {
+        return text.split("\n")
+          .map((l, idx) => ({ lineNum: idx + 1, text: l.trim() }))
+          .filter(item => item.text !== "" && !item.text.startsWith("#"));
+      }
+
+      function splitArgs(s) {
+        let args = [], cur = "", inQuote = false;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (ch === '"') inQuote = !inQuote;
+          if (ch === ',' && !inQuote) {
+            args.push(cur);
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur.length > 0) args.push(cur);
+        return args;
+      }
+
+      function hasStrVar(expr) {
+        for (const k of Object.keys(strVars)) {
+          if (new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "\\b").test(expr)) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function evalMath(expr) {
+        expr = String(expr).trim();
+        if (!expr) return 0;
+
+        const nowMs = performance.now() - startTime;
+        expr = expr.replace(/__now_ms\(\)/g, String(nowMs));
+
+        for (const [k, v] of Object.entries(numVars)) {
+          expr = expr.replace(new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "\\b", "g"), String(v));
+        }
+
+        expr = expr.replace(/sin\(([^()]+)\)/g, (_, deg) => String(Math.sin(evalMath(deg) * Math.PI / 180)));
+        expr = expr.replace(/cos\(([^()]+)\)/g, (_, deg) => String(Math.cos(evalMath(deg) * Math.PI / 180)));
+
+        try {
+          if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+            const val = Function('"use strict";return (' + expr + ')')();
+            return Number.isFinite(val) ? val : 0;
+          }
+        } catch (e) {}
+        return parseFloat(expr) || 0;
+      }
+
+      function evalPrintArgs(inner) {
+        if (strVars[inner] !== undefined) return strVars[inner];
+        if (inner.includes('"') || hasStrVar(inner)) {
+          return inner.split("+").map(p => {
+            p = p.trim();
+            if (p.startsWith('"') && p.endsWith('"')) return p.slice(1, -1);
+            if (strVars[p] !== undefined) return strVars[p];
+            return String(evalMath(p));
+          }).join("");
+        }
+        return String(evalMath(inner));
+      }
+
+      function evalCond(cond) {
+        const ops = ["==", "!=", ">=", "<=", ">", "<"];
+        for (const op of ops) {
+          if (cond.includes(op)) {
+            const idx = cond.indexOf(op);
+            const leftStr = cond.slice(0, idx).trim();
+            const rightStr = cond.slice(idx + op.length).trim();
+
+            if (rightStr.startsWith('"') && rightStr.endsWith('"')) {
+              const target = rightStr.slice(1, -1);
+              const val = strVars[leftStr] || "";
+              if (op === "==") return val === target;
+              if (op === "!=") return val !== target;
+              return false;
+            }
+
+            const lv = evalMath(leftStr);
+            const rv = evalMath(rightStr);
+            if (op === "==") return lv === rv;
+            if (op === "!=") return lv !== rv;
+            if (op === ">=") return lv >= rv;
+            if (op === "<=") return lv <= rv;
+            if (op === ">") return lv > rv;
+            if (op === "<") return lv < rv;
+          }
+        }
+        return false;
+      }
+
+      function extractBlock(lines, startIdx) {
+        let depth = 1;
+        let block = [];
+        for (let j = startIdx + 1; j < lines.length; j++) {
+          if (lines[j].text.endsWith("{")) depth++;
+          if (lines[j].text === "}") {
+            depth--;
+            if (depth === 0) return [block, j];
+          }
+          block.push(lines[j]);
+        }
+        throw new Error(`${lines[startIdx].lineNum}行目: '}' が閉じられていません`);
+      }
+
+      async function execBlock(lines) {
+        for (let i = 0; i < lines.length; i++) {
+          const cl = lines[i];
+          const line = cl.text;
+
+          if (line.startsWith("import ")) {
+            const pkgName = line.slice(7).trim();
+            const res = await fetch(REGISTRY_URL + pkgName + ".mk");
+            if (!res.ok) {
+              throw new Error(`${cl.lineNum}行目: パッケージ '${pkgName}' が見つかりません`);
+            }
+            const pkgCode = await res.text();
+            await execBlock(parseLines(pkgCode));
+            continue;
+          }
+
+          if (line.startsWith("func ") && line.endsWith("{")) {
+            const header = line.slice(5, -1).trim();
+            const openIdx = header.indexOf("(");
+            const closeIdx = header.lastIndexOf(")");
+            const name = header.slice(0, openIdx).trim();
+            const paramStr = header.slice(openIdx + 1, closeIdx).trim();
+            const params = paramStr ? paramStr.split(",").map(p => p.trim()) : [];
+            const [block, next] = extractBlock(lines, i);
+            funcs[name] = { params, body: block };
+            i = next;
+            continue;
+          }
+
+          if (line.startsWith("while ") && line.endsWith("{")) {
+            const cond = line.slice(6, -1).trim();
+            const [block, next] = extractBlock(lines, i);
+            let guard = 0;
+            while (evalCond(cond)) {
+              await execBlock(block);
+              if (++guard > 50000) throw new Error(`${cl.lineNum}行目: 無限ループを検出しました`);
+            }
+            i = next;
+            continue;
+          }
+
+          if (line.startsWith("if ") && line.endsWith("{")) {
+            const cond = line.slice(3, -1).trim();
+            let [ifBlock, next] = extractBlock(lines, i);
+            let elseBlock = [];
+            if (next + 1 < lines.length && lines[next + 1].text.replace(/\s/g, "") === "else{") {
+              [elseBlock, next] = extractBlock(lines, next + 1);
+            }
+            if (evalCond(cond)) {
+              await execBlock(ifBlock);
+            } else if (elseBlock.length > 0) {
+              await execBlock(elseBlock);
+            }
+            i = next;
+            continue;
+          }
+
+          if (line.endsWith("{")) {
+            const count = Math.floor(evalMath(line.slice(0, -1)));
+            const [block, next] = extractBlock(lines, i);
+            for (let c = 0; c < count; c++) {
+              await execBlock(block);
+            }
+            i = next;
+            continue;
+          }
+
+          if (line.startsWith("wait(") && line.endsWith(")")) {
+            const sec = evalMath(line.slice(5, -1));
+            outEl.textContent = output.join("\n");
+            await new Promise(r => setTimeout(r, sec * 1000));
+            continue;
+          }
+
+          if (line.startsWith("__draw_line(") && line.endsWith(")")) {
+            const args = splitArgs(line.slice(12, -1));
+            if (args.length >= 6) {
+              canvasWrap.classList.add("active");
+              const cArg = args[4].trim();
+              const color = strVars[cArg] !== undefined ? strVars[cArg] : cArg.replace(/^"|"$/g, "");
+              ctx.strokeStyle = color;
+              ctx.lineWidth = evalMath(args[5]);
+              ctx.beginPath();
+              ctx.moveTo(evalMath(args[0]), evalMath(args[1]));
+              ctx.lineTo(evalMath(args[2]), evalMath(args[3]));
+              ctx.stroke();
+            }
+            continue;
+          }
+
+          if (line.startsWith("let ")) {
+            const eqIdx = line.indexOf("=");
+            const vName = line.slice(4, eqIdx).trim();
+            const expr = line.slice(eqIdx + 1).trim();
+
+            if (expr.startsWith("input(") && expr.endsWith(")")) {
+              const promptMsg = expr.slice(6, -1).replace(/^"|"$/g, "");
+              const ans = window.prompt(promptMsg) || "";
+              if (/^-?\d+(\.\d+)?$/.test(ans.trim())) {
+                numVars[vName] = parseFloat(ans.trim());
+                delete strVars[vName];
+              } else {
+                strVars[vName] = ans;
+                delete numVars[vName];
+              }
+            } else if (expr.startsWith("random(") && expr.endsWith(")")) {
+              const [min, max] = splitArgs(expr.slice(7, -1)).map(evalMath);
+              numVars[vName] = Math.floor(Math.random() * (max - min + 1)) + min;
+              delete strVars[vName];
+            } else if (expr.includes('"') || hasStrVar(expr)) {
+              strVars[vName] = evalPrintArgs(expr);
+              delete numVars[vName];
+            } else {
+              numVars[vName] = evalMath(expr);
+              delete strVars[vName];
+            }
+            continue;
+          }
+
+          if (line.includes("print(") && line.endsWith(")")) {
+            const idx = line.indexOf("print(");
+            const prefix = line.slice(0, idx).trim();
+            const rep = prefix === "" ? 1 : Math.floor(evalMath(prefix));
+            const inner = line.slice(idx + 6, -1).trim();
+            const text = evalPrintArgs(inner);
+            for (let r = 0; r < rep; r++) {
+              output.push(text);
+            }
+            continue;
+          }
+
+          const openIdx = line.indexOf("(");
+          if (openIdx > 0 && line.endsWith(")")) {
+            const fName = line.slice(0, openIdx).trim();
+            if (funcs[fName]) {
+              const argStr = line.slice(openIdx + 1, -1).trim();
+              const args = argStr ? splitArgs(argStr) : [];
+              funcs[fName].params.forEach((param, idx) => {
+                if (idx < args.length) {
+                  const a = args[idx].trim();
+                  if (a.startsWith('"') && a.endsWith('"')) {
+                    strVars[param] = a.slice(1, -1);
+                    delete numVars[param];
+                  } else if (strVars[a] !== undefined) {
+                    strVars[param] = strVars[a];
+                    delete numVars[param];
+                  } else {
+                    numVars[param] = evalMath(a);
+                    delete strVars[param];
+                  }
+                }
+              });
+              await execBlock(funcs[fName].body);
+              continue;
+            }
+          }
+
+          throw new Error(`${cl.lineNum}行目: 理解できない命令です -> ${line}`);
+        }
+      }
+
+      try {
+        await execBlock(parseLines(code));
+        outEl.textContent = output.length > 0 ? output.join("\n") : ">>> (完了 - 出力なし)";
+      } catch (err) {
+        outEl.textContent = "エラー: " + err.message;
+      }
+    }
+  </script>
 </body>
 </html>
