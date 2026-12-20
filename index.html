@@ -18,10 +18,10 @@
     .comment { color: #8b949e; }
     .hero-text { flex: 1; min-width: 340px; }
     .hero-text h1 { color: #ffd43b; margin-top: 0; }
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
     .download-btn { display: inline-block; background-color: #ffd43b; color: #1e2933; font-weight: bold; font-size: 16px; padding: 14px 20px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
     .download-btn:hover { background-color: #ffe066; }
-    .download-btn-sub { display: inline-block; background-color: #1e2933; color: #ffd43b; border: 2px solid #ffd43b; font-weight: bold; font-size: 14px; padding: 12px 14px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
+    .download-btn-sub { display: inline-block; background-color: #1e2933; color: #ffd43b; border: 2px solid #ffd43b; font-weight: bold; font-size: 13px; padding: 12px 12px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
     .download-btn-sub:hover { background-color: #2c3e50; }
     .version-info { font-size: 13px; color: #cbd5e1; margin-top: 10px; }
     .features { padding: 40px 10%; display: flex; gap: 25px; flex-wrap: wrap; }
@@ -40,18 +40,19 @@
   </header>
   <section class="hero" id="download">
     <div class="code-box">
-      <div class="comment"># app.mk - MAKE v0.4.0 のサンプルコード</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">import</span> banner</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">let</span> name = input(<span class="string">"名前は？: "</span>)</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> print(<span class="string">"ようこそ、"</span> + name + <span class="string">"さん！"</span>)</div>
-      <div>POWERED BY MAKE 0.4.0</div>
-      <div>ようこそ、Taroさん！</div>
+      <div class="comment"># battle.mk - MAKE v0.5.0 のサンプルコード</div>
+      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">func</span> attack() { print(<span class="string">"こうげき！"</span>) }</div>
+      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">while</span> hp &gt; 0 {</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;attack()</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;wait(1)</div>
+      <div>}</div>
     </div>
     <div class="hero-text">
       <h1>アイデアを形にする言語、MAKE</h1>
-      <p>最新版 MAKE 0.4.0 では、公式サーバーからライブラリを直接ダウンロードするパッケージマネージャー（mk install / import）に対応しました。</p>
+      <p>最新版 MAKE 0.5.0 では、関数定義（func）・条件ループ（while）・待機（wait）に対応し、本格的なゲーム制作が可能になりました。</p>
       <div class="btn-group">
-        <a href="./make-setup-0.4.0.exe" download class="download-btn">⬇ 最新版 v0.4.0</a>
+        <a href="./make-setup-0.5.0.exe" download class="download-btn">⬇ 最新版 v0.5.0</a>
+        <a href="./make-setup-0.4.0.exe" download class="download-btn-sub">⬇ v0.4.0</a>
         <a href="./make-setup-0.3.0.exe" download class="download-btn-sub">⬇ v0.3.0</a>
         <a href="./make-setup-0.2.0.exe" download class="download-btn-sub">⬇ v0.2.0</a>
         <a href="./make-setup-0.1.0.exe" download class="download-btn-sub">⬇ v0.1.0</a>
@@ -63,7 +64,7 @@
     <div class="card">
       <h3>1. インストール確認</h3>
       <p>インストーラーで「次へ」を押して完了したら、ターミナルを開いてバージョンを確認します。</p>
-      <code class="cmd">&gt; mk -v<br>MAKE version 0.4.0</code>
+      <code class="cmd">&gt; mk -v<br>MAKE version 0.5.0</code>
     </div>
     <div class="card">
       <h3>2. パッケージ導入</h3>
@@ -73,7 +74,7 @@
     <div class="card">
       <h3>3. MAKE IDLE で開発</h3>
       <p>専用アプリを起動するか、拡張子 <code>.mk</code> のファイルをコマンドから実行できます。</p>
-      <code class="cmd">&gt; mk app.mk<br>POWERED BY MAKE 0.4.0</code>
+      <code class="cmd">&gt; mk battle.mk<br>🎉 スライムをたおした！</code>
     </div>
   </section>
 </body>
