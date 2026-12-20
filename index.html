@@ -1,196 +1,80 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <title>MAKE プログラミング言語 公式サイト</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://w3.org">
   <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Meiryo, sans-serif;
-      background-color: #f4f6f8;
-      color: #333;
-    }
-    header {
-      background-color: #1e2933;
-      color: white;
-      padding: 15px 10%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-size: 28px;
-      font-weight: bold;
-      color: #ffd43b;
-    }
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 20px;
-      font-weight: bold;
-    }
+    body { margin: 0; font-family: "Segoe UI", Meiryo, sans-serif; background-color: #f4f6f8; color: #333; }
+    header { background-color: #1e2933; color: white; padding: 15px 10%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 28px; font-weight: bold; color: #ffd43b; }
+    nav a { color: #ddd; text-decoration: none; margin-left: 20px; font-weight: bold; }
     nav a:hover { color: white; }
-
-    .hero {
-      background-color: #2b5b84;
-      color: white;
-      padding: 50px 10%;
-      display: flex;
-      gap: 40px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .code-box {
-      background-color: #1c262f;
-      padding: 20px;
-      border-radius: 6px;
-      font-family: Consolas, monospace;
-      flex: 1;
-      min-width: 300px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      line-height: 1.6;
-    }
+    .hero { background-color: #2b5b84; color: white; padding: 50px 10%; display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+    .code-box { background-color: #1c262f; padding: 20px; border-radius: 6px; font-family: Consolas, monospace; flex: 1; min-width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); line-height: 1.6; }
     .prompt { color: #ffd43b; }
     .keyword { color: #ff7b72; }
     .string { color: #a5d6ff; }
     .comment { color: #8b949e; }
-
-    .hero-text {
-      flex: 1;
-      min-width: 340px;
-    }
-    .hero-text h1 {
-      color: #ffd43b;
-      margin-top: 0;
-    }
-
-    /* 3つのダウンロードボタンを並べるエリア */
-    .btn-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    .download-btn {
-      display: inline-block;
-      background-color: #ffd43b;
-      color: #1e2933;
-      font-weight: bold;
-      font-size: 16px;
-      padding: 14px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: background 0.2s;
-    }
-    .download-btn:hover {
-      background-color: #ffe066;
-    }
-    .download-btn-sub {
-      display: inline-block;
-      background-color: #1e2933;
-      color: #ffd43b;
-      border: 2px solid #ffd43b;
-      font-weight: bold;
-      font-size: 15px;
-      padding: 12px 16px;
-      border-radius: 6px;
-      text-decoration: none;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: background 0.2s;
-    }
-    .download-btn-sub:hover {
-      background-color: #2c3e50;
-    }
-
-    .version-info {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 10px;
-    }
-
-    .features {
-      padding: 40px 10%;
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 8px;
-      flex: 1;
-      min-width: 260px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      border-top: 4px solid #2b5b84;
-    }
-    .card h3 {
-      margin-top: 0;
-      color: #2b5b84;
-    }
-    .cmd {
-      background: #1e2933;
-      color: #a5d6ff;
-      padding: 10px 14px;
-      border-radius: 4px;
-      font-family: Consolas, monospace;
-      display: block;
-      margin-top: 10px;
-    }
+    .hero-text { flex: 1; min-width: 340px; }
+    .hero-text h1 { color: #ffd43b; margin-top: 0; }
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .download-btn { display: inline-block; background-color: #ffd43b; color: #1e2933; font-weight: bold; font-size: 16px; padding: 14px 20px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
+    .download-btn:hover { background-color: #ffe066; }
+    .download-btn-sub { display: inline-block; background-color: #1e2933; color: #ffd43b; border: 2px solid #ffd43b; font-weight: bold; font-size: 14px; padding: 12px 14px; border-radius: 6px; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background 0.2s; }
+    .download-btn-sub:hover { background-color: #2c3e50; }
+    .version-info { font-size: 13px; color: #cbd5e1; margin-top: 10px; }
+    .features { padding: 40px 10%; display: flex; gap: 25px; flex-wrap: wrap; }
+    .card { background: white; padding: 25px; border-radius: 8px; flex: 1; min-width: 260px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid #2b5b84; }
+    .card h3 { margin-top: 0; color: #2b5b84; }
+    .cmd { background: #1e2933; color: #a5d6ff; padding: 10px 14px; border-radius: 4px; font-family: Consolas, monospace; display: block; margin-top: 10px; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="logo">🛠️ MAKE</div>
     <nav>
-      <a href="#about">概要</a>
       <a href="#download">ダウンロード</a>
       <a href="#start">クイックスタート</a>
     </nav>
   </header>
-
   <section class="hero" id="download">
     <div class="code-box">
-      <div class="comment"># game.mk - MAKE v0.3.0 のサンプルコード</div>
+      <div class="comment"># app.mk - MAKE v0.4.0 のサンプルコード</div>
+      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">import</span> banner</div>
       <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">let</span> name = input(<span class="string">"名前は？: "</span>)</div>
-      <div><span class="prompt">&gt;&gt;&gt;</span> <span class="keyword">let</span> secret = random(1, 5)</div>
       <div><span class="prompt">&gt;&gt;&gt;</span> print(<span class="string">"ようこそ、"</span> + name + <span class="string">"さん！"</span>)</div>
+      <div>POWERED BY MAKE 0.4.0</div>
       <div>ようこそ、Taroさん！</div>
     </div>
-
     <div class="hero-text">
       <h1>アイデアを形にする言語、MAKE</h1>
-      <p>最新版 MAKE 0.3.0 では、キーボード入力（input）や乱数（random）に対応し、対話型のゲームやツールが作れるようになりました。</p>
-      
+      <p>最新版 MAKE 0.4.0 では、公式サーバーからライブラリを直接ダウンロードするパッケージマネージャー（mk install / import）に対応しました。</p>
       <div class="btn-group">
-        <a href="./make-setup-0.3.0.exe" download class="download-btn">⬇ 最新版 v0.3.0</a>
+        <a href="./make-setup-0.4.0.exe" download class="download-btn">⬇ 最新版 v0.4.0</a>
+        <a href="./make-setup-0.3.0.exe" download class="download-btn-sub">⬇ v0.3.0</a>
         <a href="./make-setup-0.2.0.exe" download class="download-btn-sub">⬇ v0.2.0</a>
         <a href="./make-setup-0.1.0.exe" download class="download-btn-sub">⬇ v0.1.0</a>
       </div>
-
       <div class="version-info">対応OS: Windows 10 / 11 (64-bit) | 専用エディタ「MAKE IDLE」付属</div>
     </div>
   </section>
-
   <section class="features" id="start">
     <div class="card">
       <h3>1. インストール確認</h3>
       <p>インストーラーで「次へ」を押して完了したら、ターミナルを開いてバージョンを確認します。</p>
-      <code class="cmd">&gt; mk -v<br>MAKE version 0.3.0</code>
+      <code class="cmd">&gt; mk -v<br>MAKE version 0.4.0</code>
     </div>
     <div class="card">
       <h3>2. パッケージ導入</h3>
-      <p>必要なライブラリやツールは、標準コマンドからいつでも簡単に追加できます。</p>
-      <code class="cmd">&gt; mk install math-utils<br>✅ インストール完了！</code>
+      <p>公式サーバーからライブラリやツールをいつでも直接ダウンロードして追加できます。</p>
+      <code class="cmd">&gt; mk install banner<br>✅ インストール完了！</code>
     </div>
     <div class="card">
       <h3>3. MAKE IDLE で開発</h3>
       <p>専用アプリを起動するか、拡張子 <code>.mk</code> のファイルをコマンドから実行できます。</p>
-      <code class="cmd">&gt; mk game.mk<br>ようこそ、Taroさん！</code>
+      <code class="cmd">&gt; mk app.mk<br>POWERED BY MAKE 0.4.0</code>
     </div>
   </section>
-
 </body>
 </html>
