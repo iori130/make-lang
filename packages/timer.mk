@@ -1,4 +1,4 @@
-# timer.mk - MAKE 1.0.0 Official Timer Package
+# timer.mk - MAKE 1.1.0 Official Timer Package
 let _timer_start_ms = __now_ms()
 
 func timer_start() {
@@ -11,11 +11,9 @@ func timer_now() {
 }
 
 func timer_countdown(sec) {
-    let count = sec
-    while count > 0 {
+    for count in sec..1 {
         print("残り " + count + " 秒...")
         wait(1)
-        let count = count - 1
     }
     print("⏰ 時間です！")
 }

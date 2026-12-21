@@ -1,6 +1,6 @@
-# install.ps1 - MAKE 1.0.0 Installer
+# install.ps1 - MAKE 1.1.0 Installer
 $ErrorActionPreference = "Stop"
-$Version = "1.0.0"
+$Version = "1.1.0"
 $ReleaseBaseUrl = "https://github.com" + "/iori130/make-lang/releases/download/v$Version"
 
 Write-Host "=========================================" -ForegroundColor Cyan

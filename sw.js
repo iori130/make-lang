@@ -1,4 +1,4 @@
-const CACHE_NAME = 'make-idle-v1.0.0';
+const CACHE_NAME = 'make-idle-v1.1.0';
 const urlsToCache = ['./', './index.html', './manifest.json'];
 
 // インストール時にキャッシュを作成し、即座に待機状態を解除
